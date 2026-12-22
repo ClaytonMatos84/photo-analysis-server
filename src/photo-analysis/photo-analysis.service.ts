@@ -1,6 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { PhotoAnalysisClient } from './photo-analysis.client';
-import type { PhotoAnalysisOptions, PhotoAnalysisResponseService } from './types';
+import type {
+  PhotoAnalysisOptions,
+  PhotoAnalysisResponseService,
+} from './types';
 import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 
 @Injectable()

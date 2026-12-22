@@ -261,7 +261,10 @@ export class AdAnalysisResultService {
     userId: number,
     analysisId: string,
   ): Promise<AdAnalysisExecutionResult | null> {
-    this.logger.info({ userId, analysisId }, 'Finding ad analysis result by analysisId');
+    this.logger.info(
+      { userId, analysisId },
+      'Finding ad analysis result by analysisId',
+    );
 
     const [comparador, estrategia, melhoria] = await Promise.all([
       this.comparadorRepository.findOne({
@@ -344,7 +347,9 @@ export class AdAnalysisResultService {
     };
   }
 
-  private mapMelhoriaData(response: AdAnalysisResponseService): MappedMelhoriaData {
+  private mapMelhoriaData(
+    response: AdAnalysisResponseService,
+  ): MappedMelhoriaData {
     return {
       principalConcorrente: this.normalizeText(
         response.melhoria?.principal_concorrente,
@@ -363,7 +368,9 @@ export class AdAnalysisResultService {
         response.melhoria?.comparativo_entre_anuncios
           ?.oportunidades_de_melhoria_para_o_cliente,
       ),
-      mensagem: this.normalizeText(response.melhoria?.sugestoes_de_melhoria?.mensagem),
+      mensagem: this.normalizeText(
+        response.melhoria?.sugestoes_de_melhoria?.mensagem,
+      ),
       elementosVisuais: this.normalizeText(
         response.melhoria?.sugestoes_de_melhoria?.elementos_visuais,
       ),

@@ -77,7 +77,11 @@ export class AdAnalysisController {
       );
     }
 
-    return this.adAnalysisResultService.findByUserIdPaginated(userId, page, limit);
+    return this.adAnalysisResultService.findByUserIdPaginated(
+      userId,
+      page,
+      limit,
+    );
   }
 
   @Get('results/:analysisId')

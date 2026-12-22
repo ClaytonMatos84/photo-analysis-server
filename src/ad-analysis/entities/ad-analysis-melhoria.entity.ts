@@ -39,7 +39,11 @@ export class AdAnalysisMelhoria {
   @Column({ name: 'pontos_fortes_do_cliente', type: 'text', nullable: true })
   pontosFortesDoCliente!: string | null;
 
-  @Column({ name: 'pontos_fortes_do_concorrente', type: 'text', nullable: true })
+  @Column({
+    name: 'pontos_fortes_do_concorrente',
+    type: 'text',
+    nullable: true,
+  })
   pontosFortesDoConcorrente!: string | null;
 
   @Column({

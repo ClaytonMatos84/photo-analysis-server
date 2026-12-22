@@ -122,7 +122,11 @@ export class YoutubeAnalysisService {
             {
               status: response.status,
               youtubeUrl,
-              finalUrl: response.request?.res?.responseUrl,
+              finalUrl: (
+                response.request as
+                  | { res?: { responseUrl?: string } }
+                  | undefined
+              )?.res?.responseUrl,
               attempt,
             },
             'Failed to fetch YouTube video page',
@@ -136,7 +140,9 @@ export class YoutubeAnalysisService {
         this.logger.debug(
           {
             youtubeUrl,
-            finalUrl: response.request?.res?.responseUrl,
+            finalUrl: (
+              response.request as { res?: { responseUrl?: string } } | undefined
+            )?.res?.responseUrl,
             contentType: response.headers['content-type'],
             htmlLength: html.length,
             attempt,
@@ -228,7 +234,7 @@ export class YoutubeAnalysisService {
     } catch (error: unknown) {
       this.logger.error(
         {
-          error: error as unknown,
+          error: error,
           payloadSample: raw.slice(0, 600),
         },
         'Failed to parse ytInitialPlayerResponse payload',
@@ -431,7 +437,7 @@ export class YoutubeAnalysisService {
       return new HttpsAgent({ ca: cert, rejectUnauthorized: true });
     } catch (error: unknown) {
       this.logger.warn(
-        { certPath, error: error as unknown },
+        { certPath, error: error },
         'Failed to load custom CA certificate; using default TLS store',
       );
       return undefined;
